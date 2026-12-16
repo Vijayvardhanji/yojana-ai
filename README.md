@@ -1,58 +1,43 @@
-\# YojanaSetu AI
+# YojanaSetu AI 🇮🇳
 
+Hi, I'm Vijay, a B.Tech student. I built this project for the **AI For All** hackathon by Tech4hack.
 
+**Live demo:** https://yojana-ai.serverpod.space/app/
 
-Sarkari yojana aur forms ko aasaan Hindi / English / Hinglish mein samjhane wala AI assistant.
+![YojanaSetu AI](screenshot.png)
 
+## Why I made this
+There are many government schemes in India, but the information is often hard to understand. A lot of people don't know what a scheme is for or which documents they need. I wanted something where you can just ask in your own language and get a simple answer.
 
+## What it does
+- Ask questions in Hindi, English or Hinglish
+- Example question buttons to get started quickly
+- Gives an easy-to-read answer using Google Gemini
 
-\*\*Live demo:\*\* https://yojana-ai.serverpod.space/app/
+## Tech stack
+- **Flutter** for the web app
+- **Serverpod (Dart)** for the backend
+- **Google Gemini API** for answers
+- **Serverpod Cloud** for deployment
 
+## How it works
+Flutter app → Serverpod `ask` endpoint → Gemini API → answer on screen
 
+The API key stays on the server, so it is never part of the app or this repo.
 
-!\[YojanaSetu AI](screenshot.png)
+## Challenges I faced
+- Gemini sometimes returned "overloaded" errors, so I added a fallback model.
+- The app has a request timeout, so I had to keep the Gemini calls short.
+- Setting up the API key on the cloud was different from my local setup.
 
+## Run it locally
+1. Add `geminiApiKey` under `development:` in `yojana_ai_server/config/passwords.yaml`
+2. Start the server: `cd yojana_ai_server` and `dart bin/main.dart`
+3. Start the app: `cd yojana_ai_flutter` and `flutter run -d chrome`
 
+## What I want to add next
+- Voice input
+- More regional languages
+- Links to official scheme websites
 
-\## Problem
-
-Sarkari yojanaon ki jaankari aksar mushkil bhasha mein hoti hai, isliye kai log unka fayda nahi utha paate.
-
-
-
-\## Solution
-
-User apni bhasha mein sawal poochta hai aur AI saral jawab deta hai. Ye "AI For All" theme par bana hai.
-
-
-
-\## Features
-
-\- Hindi, English ya Hinglish mein sawal
-
-\- Example question buttons
-
-\- Web app
-
-
-
-\## Tech Stack
-
-Flutter, Serverpod (Dart), Serverpod Cloud, Google Gemini API
-
-
-
-\## Run locally
-
-1\. `yojana\_ai\_server/config/passwords.yaml` ke `development:` section mein `geminiApiKey` daalein.
-
-2\. `cd yojana\_ai\_server` phir `dart bin/main.dart`
-
-3\. `cd yojana\_ai\_flutter` phir `flutter run -d chrome`
-
-
-
-\## Disclaimer
-
-AI ke jawab galat ho sakte hain. Official website se confirm karein.
-
+> Note: AI answers can be wrong. Please confirm details on the official government website.
