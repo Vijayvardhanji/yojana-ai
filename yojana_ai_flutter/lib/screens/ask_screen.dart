@@ -29,30 +29,80 @@ class _AskScreenState extends State<AskScreen> {
     }
   }
 
-  @override
+    @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          TextField(
-            controller: _controller,
-            minLines: 2,
-            maxLines: 4,
-            decoration: const InputDecoration(
-              border: OutlineInputBorder(),
-              hintText: 'Apna sawal likho, jaise: PM Kisan yojana kya hai?',
+    const examples = [
+      'PM Kisan yojana kya hai?',
+      'Ayushman Bharat card kaise banaye?',
+      'Ration card ke liye kya documents chahiye?',
+    ];
+    return SafeArea(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 700),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'YojanaSetu AI',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const Text(
+                  'Sarkari yojana, aasaan bhasha mein (Hindi / English / Hinglish)',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (final e in examples)
+                      ActionChip(
+                        label: Text(e),
+                        onPressed: _loading
+                            ? null
+                            : () {
+                                _controller.text = e;
+                                _send();
+                              },
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _controller,
+                  minLines: 2,
+                  maxLines: 4,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    hintText: 'Apna sawal likho...',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: _loading ? null : _send,
+                  child: Text(_loading ? 'Soch raha hoon...' : 'Poocho'),
+                ),
+                const SizedBox(height: 16),
+                if (_loading) const LinearProgressIndicator(),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: SelectableText(_answer),
+                  ),
+                ),
+                const Text(
+                  'AI jawab galat ho sakta hai. Official website se confirm karein.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 12),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: _loading ? null : _send,
-            child: Text(_loading ? 'Soch raha hoon...' : 'Poocho'),
-          ),
-          const SizedBox(height: 16),
-          Expanded(child: SingleChildScrollView(child: SelectableText(_answer))),
-        ],
+        ),
       ),
     );
   }
