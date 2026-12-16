@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - yojana_ai_client
+  - yojana_ai_server
+  - yojana_ai_flutter
+
