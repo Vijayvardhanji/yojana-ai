@@ -4,7 +4,7 @@ Hi, I'm Vijay, a B.Tech student. I built this project for the **AI For All** hac
 
 **Live demo:** https://yojana-ai.serverpod.space/app/
 
-![YojanaSetu AI](screenshot.png)
+
 
 ## Why I made this
 There are many government schemes in India, but the information is often hard to understand. A lot of people don't know what a scheme is for or which documents they need. I wanted something where you can just ask in your own language and get a simple answer.
